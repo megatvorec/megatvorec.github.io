@@ -106,7 +106,7 @@ window.SITE_CONFIG = {
   // Адрес сайта после публикации.
   // Подставляется в текст кнопок «Переслать». Если сайт переедет, поменяйте адрес
   // здесь и в начале index.html (строки og:url и og:image).
-  siteUrl: "https://merzavec105181783.github.io/neurokomanda/",
+  siteUrl: "https://megatvorec.github.io/",
 
 
   /* ---------- КОНТАКТЫ ---------- */
