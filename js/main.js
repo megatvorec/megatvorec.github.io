@@ -90,7 +90,7 @@ var FILMS = [
       window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
       window.ym.l = +new Date();
       var sc = doc.createElement('script');
-      sc.async = true; sc.src = 'https://mc.yandex.ru/metrika/tag.js';
+      sc.async = true; sc.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + metrikaId;
       doc.head.appendChild(sc);
       window.ym(+metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
     }
