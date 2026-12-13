@@ -1127,3 +1127,27 @@ html .free__card .btn:hover { background: #ffe27a; }
   html .hero .holo .holo__ring { width: 300px; height: 300px; margin: -150px 0 0 -150px; --r: 150px; }
   html .hero .holo .holo__ring--b { width: 340px; height: 340px; margin: -170px 0 0 -170px; --r: 170px; }
 }
+
+/* ---------- Как проходят уроки: вертикальное видео группы ---------- */
+.vibe { display: grid; gap: 22px; align-items: center; margin: 24px 0 26px; padding: 18px; border-radius: 28px;
+  background: linear-gradient(var(--white, #fff), var(--white, #fff)) padding-box, var(--grad) border-box; border: 2px solid transparent;
+  box-shadow: 0 30px 60px -36px rgba(139, 92, 255, 0.55); }
+.vibe__phone { position: relative; width: min(78%, 280px); margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden;
+  padding: 6px; background: var(--grad); box-shadow: 0 24px 50px -22px rgba(255, 63, 192, 0.6); transform: rotate(-2deg); }
+.vibe__video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 24px; background: #1b1530; }
+.vibe__sound { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; color: #fff;
+  background: rgba(20, 14, 40, 0.72); backdrop-filter: blur(6px); cursor: pointer; white-space: nowrap; }
+.vibe__sound[aria-pressed="true"] { background: rgba(20, 14, 40, 0.45); }
+.vibe__tag { display: inline-block; margin: 0 0 10px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: var(--grad); }
+.vibe__text h3 { margin: 0 0 12px; font-size: clamp(22px, 5.6vw, 30px); line-height: 1.2; }
+.vibe__lead { margin: 0 0 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.55; }
+.vibe__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.vibe__chips li { padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--ink);
+  background: #ffe36b; box-shadow: 2px 2px 0 rgba(20, 14, 40, 0.85); }
+.vibe__chips li:nth-child(2) { transform: rotate(-1.5deg); }
+@media (min-width: 860px) {
+  .vibe { grid-template-columns: 320px 1fr; gap: 40px; padding: 28px 40px 28px 28px; }
+  .vibe__phone { width: 300px; }
+}

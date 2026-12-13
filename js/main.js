@@ -905,6 +905,21 @@ var FILMS = [
     vids.forEach(function (v) { io.observe(v); });
   }
 
+  /* ---------- Видео урока группы: кнопка звука ---------- */
+  function initVibeSound() {
+    $$('.vibe__sound').forEach(function (btn) {
+      var v = btn.parentNode.querySelector('video');
+      if (!v) return;
+      btn.addEventListener('click', function () {
+        if (!v.getAttribute('src')) v.src = v.getAttribute('data-auto-src');
+        v.muted = !v.muted;
+        if (!v.muted) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        btn.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+        btn.innerHTML = v.muted ? '<span aria-hidden="true">🔇</span> <b>Включить звук</b>' : '<span aria-hidden="true">🔊</span> <b>Выключить звук</b>';
+      });
+    });
+  }
+
   /* ---------- Премьера: имя ребёнка в титрах ---------- */
   function initCredits() {
     var input = $('#creditName'), box = $('#credits');
@@ -1028,6 +1043,7 @@ var FILMS = [
   initCube();
   initSwap();
   initAutoVideos();
+  initVibeSound();
   initFreeReels();
   initCredits();
   initScroll();
