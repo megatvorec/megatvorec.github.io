@@ -4,23 +4,6 @@
 .chip.is-on { background: #ffd23f; box-shadow: 3px 3px 0 #17130e; }
 .chip:focus-visible, .quiz__opt:focus-visible, .calc input:focus-visible { outline: 3px solid #35c9ff; outline-offset: 2px; }
 
-/* Демо */
-.demo__form { display: grid; gap: 16px; margin-top: 18px; }
-.demo__field { display: grid; gap: 8px; }
-.demo__field > span { font-weight: 700; }
-.demo__field input { font: 500 17px/1.2 "Golos Text", system-ui, sans-serif; padding: 13px 16px; border: 2px solid #17130e; border-radius: 14px; background: #fff; color: #17130e; }
-.demo__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.demo__out { display: grid; gap: 18px; margin-top: 24px; }
-.demo__out.is-in { animation: extra-pop .5s cubic-bezier(.2, 1.4, .4, 1); }
-.demo__scene { position: relative; min-height: 220px; border: 2px solid #17130e; border-radius: 20px; box-shadow: 5px 5px 0 #17130e; overflow: hidden; display: grid; place-items: center; }
-.demo__place { position: absolute; right: 16px; top: 10px; font-size: 54px; opacity: .85; animation: extra-float 4s ease-in-out infinite; }
-.demo__hero { font-size: 96px; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); animation: extra-float 3s ease-in-out infinite; }
-.demo__cap { position: absolute; left: 12px; right: 12px; bottom: 10px; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .9); color: #17130e; font-weight: 700; font-size: 14px; text-align: center; }
-.demo__label { margin: 0 0 6px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
-.demo__side blockquote { margin: 0 0 10px; padding: 12px 14px; border-left: 5px solid #ff5a1f; background: rgba(255, 255, 255, .85); color: #17130e; border-radius: 8px; font-size: 16px; line-height: 1.45; }
-.demo__note { font-size: 14px; line-height: 1.5; opacity: .8; }
-@media (min-width: 760px) { .demo__out:not([hidden]) { grid-template-columns: 1fr 1fr; align-items: center; } }
-
 /* Квиз */
 .quiz__box { padding: 24px 20px; border: 2px solid #17130e; border-radius: 22px; background: #fff; color: #17130e; box-shadow: 5px 5px 0 #17130e; }
 .quiz__prog { height: 8px; margin: 10px 0 16px; background: #eceff3; border-radius: 99px; overflow: hidden; }

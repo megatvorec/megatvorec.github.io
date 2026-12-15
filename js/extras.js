@@ -11,68 +11,6 @@
   function price() { return typeof window.mtPrice === 'function' ? window.mtPrice() : 60; }
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 4. Демо: ребёнок описывает кадр ---------- */
-  function initDemo() {
-    var anchor = $('#videos'); if (!anchor) return;
-    var sec = el('section', 'section demo', '');
-    sec.id = 'demo'; sec.setAttribute('data-section', 'demo');
-    sec.innerHTML =
-      '<div class="container container--narrow"><div class="sec-head"><div><p class="eyebrow"><b></b> Попробуйте сами</p>' +
-      '<h2>Придумайте героя и сцену, как это делает ребёнок на курсе</h2></div></div>' +
-      '<p class="lead">На занятии ребёнок пишет такое описание в пару строк, а нейросеть рисует по нему кадр. Здесь показан сам приём: как описание превращается в сцену. Настоящий кадр нарисуем на бесплатном уроке.</p>' +
-      '<form class="demo__form" id="demoForm" novalidate>' +
-      '<label class="demo__field"><span>Кто герой?</span><input id="demoHero" type="text" maxlength="40" placeholder="например: лиса-космонавт" autocomplete="off"></label>' +
-      '<div class="demo__field"><span>Где это происходит?</span><div class="demo__chips" id="demoPlace" role="radiogroup" aria-label="Место"></div></div>' +
-      '<div class="demo__field"><span>Что случилось?</span><div class="demo__chips" id="demoAct" role="radiogroup" aria-label="Событие"></div></div>' +
-      '<button class="btn btn--primary btn--big" type="submit" data-goal="demo_run">Показать кадр</button></form>' +
-      '<div class="demo__out" id="demoOut" hidden aria-live="polite"></div></div>';
-    anchor.parentNode.insertBefore(sec, anchor);
-
-    var places = [
-      { k: 'Луна', e: '🌕', bg: 'linear-gradient(160deg,#0b1030,#3b2a7a)' },
-      { k: 'подводный город', e: '🫧', bg: 'linear-gradient(160deg,#0a4a7a,#18b6c9)' },
-      { k: 'волшебный лес', e: '🌲', bg: 'linear-gradient(160deg,#0e4f3b,#6bcf8a)' },
-      { k: 'пустыня', e: '🏜️', bg: 'linear-gradient(160deg,#ff9a3d,#ffd86b)' },
-      { k: 'ледяной замок', e: '🏰', bg: 'linear-gradient(160deg,#6fb6ff,#e6f6ff)' }
-    ];
-    var acts = ['нашёл говорящую звезду', 'потерял карту сокровищ', 'встретил дракона-повара', 'устроил праздник для друзей'];
-    var heroEmoji = [['лис', '🦊'], ['кот', '🐱'], ['кош', '🐱'], ['пёс', '🐶'], ['собак', '🐶'], ['дракон', '🐲'], ['робот', '🤖'], ['космонавт', '🧑‍🚀'], ['пингвин', '🐧'], ['зайц', '🐰'], ['кролик', '🐰'], ['медвед', '🐻'], ['единорог', '🦄'], ['принцесс', '👸'], ['рыцар', '🛡️'], ['пират', '🏴‍☠️'], ['волшебник', '🧙'], ['дино', '🦖'], ['мышь', '🐭'], ['панд', '🐼']];
-    var state = { place: 0, act: 0 };
-    function chips(box, items, key, label) {
-      items.forEach(function (it, i) {
-        var b = el('button', 'chip' + (i === 0 ? ' is-on' : ''), esc(label(it)));
-        b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
-        b.addEventListener('click', function () {
-          state[key] = i;
-          $$('.chip', box).forEach(function (c, j) { c.classList.toggle('is-on', j === i); c.setAttribute('aria-checked', j === i ? 'true' : 'false'); });
-        });
-        box.appendChild(b);
-      });
-    }
-    chips($('#demoPlace', sec), places, 'place', function (p) { return p.e + ' ' + p.k; });
-    chips($('#demoAct', sec), acts, 'act', function (a) { return a; });
-
-    $('#demoForm', sec).addEventListener('submit', function (e) {
-      e.preventDefault();
-      var hero = $('#demoHero', sec).value.trim() || 'смелая лиса-космонавт';
-      var low = hero.toLowerCase(), he = '✨';
-      for (var i = 0; i < heroEmoji.length; i++) if (low.indexOf(heroEmoji[i][0]) > -1) { he = heroEmoji[i][1]; break; }
-      var p = places[state.place], a = acts[state.act];
-      var promptText = hero + ', ' + p.k + ', ' + a + '. Яркий мультяшный стиль, мягкий свет';
-      var out = $('#demoOut', sec);
-      out.innerHTML =
-        '<div class="demo__scene" style="background:' + p.bg + '"><span class="demo__place" aria-hidden="true">' + p.e + '</span>' +
-        '<span class="demo__hero" aria-hidden="true">' + he + '</span>' +
-        '<span class="demo__cap">' + esc(hero) + ' · ' + esc(a) + '</span></div>' +
-        '<div class="demo__side"><p class="demo__label">Так выглядит описание кадра</p><blockquote>«' + esc(promptText) + '»</blockquote>' +
-        '<p class="demo__note">Это схематичный набросок. Настоящий кадр по такому описанию нейросеть нарисует на занятии, а ребёнок научится менять описание, пока кадр не получится таким, как он задумал.</p>' +
-        '<a class="btn btn--primary" href="#signup" data-goal="demo_cta">Нарисуем героя вашего ребёнка на бесплатном уроке</a></div>';
-      out.hidden = false;
-      out.classList.remove('is-in'); void out.offsetWidth; out.classList.add('is-in');
-      out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
-    });
-  }
-
   /* ---------- 7. Квиз ---------- */
   function initQuiz() {
     var anchor = $('#price'); if (!anchor) return;
@@ -179,6 +117,6 @@
     setTimeout(function () { show(); setInterval(show, 18000); }, 8000);
   }
 
-  function init() { initDemo(); initQuiz(); initDone(); initGuarantee(); initFaces(); initTicker(); }
+  function init() { initQuiz(); initDone(); initGuarantee(); initFaces(); initTicker(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();
