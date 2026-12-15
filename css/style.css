@@ -1154,3 +1154,10 @@ html .free__card .btn:hover { background: #ffe27a; }
 
 /* Обращение к родителям: кнопка звука внизу, чтобы не закрывать счётчик причин в ролике */
 .vibe--author .vibe__sound { top: auto; bottom: 14px; }
+
+/* Блок видео после первого экрана: второй ролик зеркально, телефон справа */
+.section--videos .vibe:first-child { margin-top: 0; }
+@media (min-width: 860px) {
+  #lesson-video { grid-template-columns: 1fr 320px; padding: 28px 28px 28px 40px; }
+  #lesson-video .vibe__phone { order: 2; }
+}
