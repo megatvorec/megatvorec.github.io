@@ -29,7 +29,7 @@
   bar.className = 'offerbar';
   bar.setAttribute('role', 'timer');
   bar.innerHTML = '<span class="live-dot" aria-hidden="true"></span><span class="offerbar__txt"></span><span class="offerbar__time">30:00</span><a class="offerbar__btn" href="#price" data-goal="cta_offerbar">Забрать цену</a>';
-  var brand = $('.brandbar');
+  var brand = $('.giftbar');
   if (brand && brand.nextSibling) brand.parentNode.insertBefore(bar, brand.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
 
   // Карточка в блоке цены

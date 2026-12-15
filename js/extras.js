@@ -73,32 +73,6 @@
     });
   }
 
-  /* ---------- 5. Калькулятор подарка ---------- */
-  function initCalc() {
-    var cta = $('.gift__cta'); if (!cta) return;
-    var box = el('div', 'calc reveal is-in');
-    box.innerHTML =
-      '<h3 class="calc__title">Сколько вы обычно тратите на новогодний подарок ребёнку?</h3>' +
-      '<label class="calc__range"><span class="calc__val" id="calcVal">$80</span>' +
-      '<input id="calcRange" type="range" min="20" max="300" step="10" value="80" aria-label="Бюджет на подарок, доллары"></label>' +
-      '<div class="calc__rows"><div class="calc__row"><span>Обычный подарок</span><div class="calc__bar"><i id="calcGift" class="is-fade"></i></div><em>радость на пару недель</em></div>' +
-      '<div class="calc__row"><span>Курс «Мегатворец»</span><div class="calc__bar"><i id="calcCourse"></i></div><em>свой мультфильм и навыки на годы</em></div></div>' +
-      '<p class="calc__res" id="calcRes"></p>';
-    cta.parentNode.insertBefore(box, cta);
-    var range = $('#calcRange', box);
-    function upd() {
-      var v = +range.value, p = price();
-      $('#calcVal', box).textContent = '$' + v;
-      $('#calcCourse', box).style.width = Math.min(100, p / 300 * 100) + '%';
-      $('#calcGift', box).style.width = Math.min(100, v / 300 * 100) + '%';
-      var res = $('#calcRes', box);
-      if (v >= p) res.innerHTML = 'За <b>$' + p + '</b> можно подарить весь курс: 8 занятий и готовый мультфильм. Это ' + Math.round(p / v * 100) + '% вашего подарочного бюджета.';
-      else res.innerHTML = 'Курс стоит <b>$' + p + '</b>. Это немного больше вашего бюджета на подарок, зато остаётся не вещь, а умение и фильм. Бесплатный урок можно пройти без оплаты.';
-    }
-    range.addEventListener('input', upd); upd();
-    setInterval(upd, 5000);       // цена меняется, когда заканчивается акция
-  }
-
   /* ---------- 7. Квиз ---------- */
   function initQuiz() {
     var anchor = $('#price'); if (!anchor) return;
@@ -205,6 +179,6 @@
     setTimeout(function () { show(); setInterval(show, 18000); }, 8000);
   }
 
-  function init() { initDemo(); initCalc(); initQuiz(); initDone(); initGuarantee(); initFaces(); initTicker(); }
+  function init() { initDemo(); initQuiz(); initDone(); initGuarantee(); initFaces(); initTicker(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();
