@@ -230,7 +230,7 @@ var FILMS = [
     // Цена одного занятия: считается сама из цены курса и числа занятий.
     var total = parseInt(first.replace(/\D/g, ''), 10);
     if (total > 0 && LESSONS > 0) $$('[data-per-lesson]').forEach(function (n) {
-      n.textContent = 'Это ' + Math.round(total / LESSONS) + ' ₽ за живое занятие в группе до 6 детей.';
+      n.textContent = 'Это ' + '$' + (total / LESSONS).toFixed(2) + ' за живое занятие в группе до 6 детей.';
       show(n, true);
     });
 
@@ -283,7 +283,9 @@ var FILMS = [
   /* ---------- Отзывы, вопросы ---------- */
   function fillReviews() {
     var list = (Array.isArray(C.reviews) ? C.reviews : []).filter(function (r) { return r && clean(r.text); });
-    if (!list.length) return;                               // пусто: блок остаётся скрытым
+    var rv = C.videos && C.videos.reviews && clean(C.videos.reviews.file);
+    if (!list.length && !rv) return;                        // нет ни отзывов, ни видеокружка: блок скрыт
+    if (!list.length) { show($('#reviews'), true); return; } // только видеокружок
     var box = $('#reviewsList');
     list.forEach(function (r) {
       var card = el('article', 'review');

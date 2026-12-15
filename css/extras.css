@@ -1,0 +1,75 @@
+/* Дополнения: демо, калькулятор, квиз, конфетти, лица, тикер, гарантия */
+.chip, .quiz__opt { font: 600 15px/1.2 "Golos Text", system-ui, sans-serif; cursor: pointer; color: #17130e; background: #fff; border: 2px solid #17130e; border-radius: 999px; padding: 10px 16px; transition: transform .15s, background .15s; }
+.chip:hover, .quiz__opt:hover { transform: translateY(-2px); }
+.chip.is-on { background: #ffd23f; box-shadow: 3px 3px 0 #17130e; }
+.chip:focus-visible, .quiz__opt:focus-visible, .calc input:focus-visible { outline: 3px solid #35c9ff; outline-offset: 2px; }
+
+/* Демо */
+.demo__form { display: grid; gap: 16px; margin-top: 18px; }
+.demo__field { display: grid; gap: 8px; }
+.demo__field > span { font-weight: 700; }
+.demo__field input { font: 500 17px/1.2 "Golos Text", system-ui, sans-serif; padding: 13px 16px; border: 2px solid #17130e; border-radius: 14px; background: #fff; color: #17130e; }
+.demo__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo__out { display: grid; gap: 18px; margin-top: 24px; }
+.demo__out.is-in { animation: extra-pop .5s cubic-bezier(.2, 1.4, .4, 1); }
+.demo__scene { position: relative; min-height: 220px; border: 2px solid #17130e; border-radius: 20px; box-shadow: 5px 5px 0 #17130e; overflow: hidden; display: grid; place-items: center; }
+.demo__place { position: absolute; right: 16px; top: 10px; font-size: 54px; opacity: .85; animation: extra-float 4s ease-in-out infinite; }
+.demo__hero { font-size: 96px; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); animation: extra-float 3s ease-in-out infinite; }
+.demo__cap { position: absolute; left: 12px; right: 12px; bottom: 10px; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .9); color: #17130e; font-weight: 700; font-size: 14px; text-align: center; }
+.demo__label { margin: 0 0 6px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
+.demo__side blockquote { margin: 0 0 10px; padding: 12px 14px; border-left: 5px solid #ff5a1f; background: rgba(255, 255, 255, .85); color: #17130e; border-radius: 8px; font-size: 16px; line-height: 1.45; }
+.demo__note { font-size: 14px; line-height: 1.5; opacity: .8; }
+@media (min-width: 760px) { .demo__out:not([hidden]) { grid-template-columns: 1fr 1fr; align-items: center; } }
+
+/* Калькулятор */
+.calc { margin: 28px auto 8px; max-width: 640px; padding: 20px; border: 2px solid #17130e; border-radius: 20px; background: #fff; color: #17130e; box-shadow: 5px 5px 0 #17130e; }
+.calc__title { margin: 0 0 12px; font: 700 18px/1.3 "Unbounded", system-ui, sans-serif; }
+.calc__range { display: grid; gap: 8px; }
+.calc__val { font: 800 34px/1 "Unbounded", system-ui, sans-serif; color: #ff5a1f; }
+.calc input[type=range] { width: 100%; accent-color: #ff5a1f; height: 28px; }
+.calc__rows { display: grid; gap: 12px; margin: 14px 0; }
+.calc__row { display: grid; gap: 4px; font-size: 14px; }
+.calc__row span { font-weight: 700; }
+.calc__row em { opacity: .7; font-style: normal; }
+.calc__bar { height: 14px; border-radius: 99px; background: #eceff3; overflow: hidden; }
+.calc__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #1c8a63, #6bcf8a); border-radius: inherit; transition: width .4s; }
+.calc__bar i.is-fade { background: repeating-linear-gradient(90deg, #ff9a3d 0 10px, #ffd86b 10px 20px); opacity: .7; }
+.calc__res { margin: 0; font-size: 16px; line-height: 1.5; }
+
+/* Квиз */
+.quiz__box { padding: 24px 20px; border: 2px solid #17130e; border-radius: 22px; background: #fff; color: #17130e; box-shadow: 5px 5px 0 #17130e; }
+.quiz__prog { height: 8px; margin: 10px 0 16px; background: #eceff3; border-radius: 99px; overflow: hidden; }
+.quiz__prog i { display: block; height: 100%; background: #ff5a1f; transition: width .3s; }
+.quiz__opts { display: grid; gap: 10px; margin-top: 16px; }
+.quiz__opt { text-align: left; border-radius: 16px; padding: 14px 18px; font-size: 16px; }
+.quiz__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+/* Гарантия */
+.seal { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 10px 14px; max-width: 440px; border: 2px dashed #17130e; border-radius: 16px; background: rgba(255, 247, 214, .95); color: #17130e; }
+.seal svg { flex: none; }
+.seal p { margin: 0; display: grid; font-size: 14px; line-height: 1.35; }
+.seal b { font-weight: 800; }
+
+/* Лица учеников */
+.faces { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.faces__row { display: flex; }
+.faces__row img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -10px; box-shadow: 0 0 0 1px #17130e; }
+.faces__row img:first-child { margin-left: 0; }
+.faces__txt { margin: 0; font-weight: 600; font-size: 14px; }
+
+/* «Только что записались» */
+.ticker { position: fixed; left: 14px; bottom: 14px; z-index: 50; max-width: min(340px, calc(100vw - 28px)); display: flex; gap: 10px; align-items: center; padding: 10px 14px; border: 2px solid #17130e; border-radius: 14px; background: #fff; color: #17130e; box-shadow: 4px 4px 0 #17130e; transform: translateY(140%); transition: transform .4s cubic-bezier(.2, 1.2, .4, 1); }
+.ticker.is-in { transform: none; }
+.ticker p { margin: 0; display: grid; font-size: 13px; line-height: 1.35; }
+.ticker em { font-style: normal; opacity: .6; }
+.ticker__dot { width: 10px; height: 10px; border-radius: 50%; background: #1c8a63; flex: none; animation: offer-pulse 1.6s infinite; }
+body.is-signup .ticker { display: none; }
+@media (max-width: 760px) { .ticker { bottom: 84px; } }
+
+/* Конфетти и «Место за вами» */
+.confetti { position: fixed; inset: 0; z-index: 9995; pointer-events: none; }
+.done__seat { margin: 0 0 8px; font: 800 26px/1.2 "Unbounded", system-ui, sans-serif; color: #ff5a1f; animation: extra-pop .6s cubic-bezier(.2, 1.4, .4, 1); }
+
+@keyframes extra-pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes extra-float { 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .demo__place, .demo__hero, .demo__out.is-in, .done__seat, .ticker__dot { animation: none; } .ticker { transition: none; } }
