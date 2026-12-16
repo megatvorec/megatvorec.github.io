@@ -255,7 +255,7 @@ var FILMS = [
     // Пока никто не записался, кружки не рисуем: шесть пустых мест читаются как «никто не купил».
     if (taken > 0) for (var i = 0; i < total; i++) dots.appendChild(el('i', i < taken ? '' : 'is-free'));
     var text;
-    if (free === 0) text = 'Все места заняты. Оставьте заявку, сообщим о следующей группе.';
+    if (free === 0) text = 'Все места заняты. Оставьте заявку, сообщу о следующей группе.';
     else if (taken === 0) text = 'В группе всего ' + total + ' ' + plural(total, 'место', 'места', 'мест');
     else text = plural(free, 'Осталось ', 'Осталось ', 'Осталось ') + free + ' ' + plural(free, 'место', 'места', 'мест') + ' из ' + total;
     $('#seatsText').textContent = text;
@@ -546,7 +546,7 @@ var FILMS = [
         done.appendChild(el('p', '', 'Платить сейчас ничего не нужно. Вот что будет дальше:'));
       } else {
         done.appendChild(el('h3', '', 'Остался один шаг' + (name ? ', ' + name : '')));
-        done.appendChild(el('p', '', 'Нажмите кнопку: откроется чат с уже готовым сообщением. Отправьте его, и мы ответим лично.'));
+        done.appendChild(el('p', '', 'Нажмите кнопку: откроется чат с уже готовым сообщением. Отправьте его, и я отвечу лично.'));
         var box = el('div', 'done__buttons');
         links.forEach(function (l, i) {
           var a = el('a', 'btn ' + (i === 0 ? 'btn--primary' : 'btn--ghost'), l.title);
@@ -561,9 +561,9 @@ var FILMS = [
         done.appendChild(el('p', 'done__label', 'После этого:'));
       }
       var steps = el('ol', 'done__steps');
-      ['Ответим вам лично по контакту, который вы оставили.',
-       'Расскажем про расписание и ответим на все вопросы.',
-       'Оплата только после этого. Не понравится первое занятие, вернём всю сумму.'
+      ['Отвечу вам лично по контакту, который вы оставили.',
+       'Расскажу про расписание и отвечу на все вопросы.',
+       'Оплата только после этого. Не понравится первое занятие, верну всю сумму.'
       ].forEach(function (t) { steps.appendChild(el('li', '', t)); });
       done.appendChild(steps);
 
@@ -597,7 +597,7 @@ var FILMS = [
       f.contact.classList.toggle('is-invalid', !contactOk);
       if (!name) { say('Напишите, пожалуйста, как к вам обращаться.', true); f.parent.focus(); return; }
       if (!contactOk) {
-        say(contact && !looksLikeNick ? 'Проверьте номер: кажется, в нём не хватает цифр.' : 'Оставьте телефон или ник в Telegram, чтобы мы могли ответить.', true);
+        say(contact && !looksLikeNick ? 'Проверьте номер: кажется, в нём не хватает цифр.' : 'Оставьте телефон или ник в Telegram, чтобы я могла ответить.', true);
         f.contact.focus(); return;
       }
 

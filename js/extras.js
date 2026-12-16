@@ -85,7 +85,7 @@
   /* ---------- 10. Значок гарантии ---------- */
   function initGuarantee() {
     var html = '<div class="seal"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffd23f" stroke="#17130e" stroke-width="2.5"/><path d="M14 25l7 7 13-15" fill="none" stroke="#17130e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-      '<p><b>Гарантия возврата</b><span>Не понравится первое занятие, вернём всю сумму.</span></p></div>';
+      '<p><b>Гарантия возврата</b><span>Не понравится первое занятие, верну всю сумму.</span></p></div>';
     [$('#priceCta')].forEach(function (a) { if (a && a.parentNode) a.insertAdjacentHTML(a.id === 'priceCta' ? 'afterend' : 'afterend', html); });
   }
 
