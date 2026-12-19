@@ -546,7 +546,7 @@ var FILMS = [
         done.appendChild(el('p', '', 'Платить сейчас ничего не нужно. Вот что будет дальше:'));
       } else {
         done.appendChild(el('h3', '', 'Остался один шаг' + (name ? ', ' + name : '')));
-        done.appendChild(el('p', '', 'Нажмите кнопку: откроется чат с уже готовым сообщением. Отправьте его, и я отвечу лично.'));
+        done.appendChild(el('p', '', 'Откроется WhatsApp с уже готовым сообщением. Нажмите в нём «Отправить», и я отвечу лично. Если чат не открылся, нажмите кнопку ниже.'));
         var box = el('div', 'done__buttons');
         links.forEach(function (l, i) {
           var a = el('a', 'btn ' + (i === 0 ? 'btn--primary' : 'btn--ghost'), l.title);
@@ -628,7 +628,13 @@ var FILMS = [
           });
         return;
       }
-      if (links.length) { say('', false); finish('messenger', name, text, links); return; }
+      if (links.length) {
+        say('', false);
+        // Сразу открываем WhatsApp с готовым текстом заявки; на экране остаётся кнопка на случай, если чат не открылся.
+        var wa = links.filter(function (l) { return l.href.indexOf('https://wa.me/') === 0; })[0];
+        if (wa) { track('lead_whatsapp'); try { window.open(wa.href, '_blank', 'noopener'); } catch (e) {} }
+        finish('messenger', name, text, links); return;
+      }
 
       say('Форма пока не подключена: заполните в config.js leadEndpoint или контакты (telegramLink, phone, maxLink).', true);
       console.warn('Форма: в config.js нет ни leadEndpoint, ни контактов');
@@ -845,6 +851,25 @@ var FILMS = [
     else run(true);
   }
 
+  /* ---------- Страховка: если браузер телефона не крутит куб через CSS, крутим его сами ---------- */
+  function initCubeSpin() {
+    var cube = $('.holo__cube');
+    if (!cube || !window.requestAnimationFrame) return;
+    var read = function () { return getComputedStyle(cube).transform; };
+    var a = read();
+    setTimeout(function () {
+      if (read() !== a && read() !== 'none') return;          // CSS-анимация работает, ничего не делаем
+      cube.style.animation = 'none';
+      var t0 = null;
+      (function tick(t) {
+        if (t0 === null) t0 = t;
+        var k = ((t - t0) / 16000) * 360;                       // полный оборот за 16 секунд, как в CSS
+        cube.style.transform = 'rotateY(' + k + 'deg) rotateX(' + k + 'deg)';
+        requestAnimationFrame(tick);
+      })(performance.now());
+    }, 900);
+  }
+
   /* ---------- Подарки: карточка переворачивается и показывает, что даёт интенсив ---------- */
   function initSwap() {
     var cards = $$('.swap__card');
@@ -1053,6 +1078,7 @@ var FILMS = [
   initVideo();
   initSnow();
   initCube();
+  initCubeSpin();
   initSwap();
   initAutoVideos();
   initVibeSound();
