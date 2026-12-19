@@ -145,7 +145,7 @@ var FILMS = [
   // kind: "family" — посоветоваться дома, иначе — позвать другого родителя.
   function shareText(kind) {
     var start = parseDate(C.startDate);
-    return 'Посмотри интенсив для детей 9-12 лет' + (COURSE ? ' «' + COURSE + '»' : '') + ': за 8 занятий ребёнок снимает свой мультфильм с помощью ИИ. Придумывает сам, нейросеть только рисует. Живые онлайн-занятия с педагогом, группа до 6 детей одного возраста.'
+    return 'Посмотри интенсив для детей 8-12 лет' + (COURSE ? ' «' + COURSE + '»' : '') + ': за 8 занятий ребёнок снимает свой мультфильм с помощью ИИ. Придумывает сам, нейросеть только рисует. Живые онлайн-занятия с педагогом, группа до 6 детей одного возраста.'
       + (start ? ' Старт ' + dayMonth(start) + '.' : '')
       + (PRICE ? ' Цена ' + PRICE + '.' : '')
       + ' Не понравится первое занятие, деньги возвращают.'
@@ -1005,10 +1005,12 @@ var FILMS = [
     reveals.forEach(function (n) { once.observe(n); });
 
     if (sticky && heroCta && signup) {
-      var heroSeen = true, formSeen = false;
+      // Нижняя кнопка появляется, только когда кнопка первого экрана уже прокручена вверх,
+      // чтобы на первом экране она не закрывала цену и кнопку.
+      var heroPassed = false, formSeen = false;
       show(sticky, true);
-      var upd = function () { sticky.classList.toggle('is-visible', !heroSeen && !formSeen); };
-      new IntersectionObserver(function (e) { heroSeen = e[0].isIntersecting; upd(); }).observe(heroCta);
+      var upd = function () { sticky.classList.toggle('is-visible', heroPassed && !formSeen); };
+      new IntersectionObserver(function (e) { heroPassed = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }).observe(heroCta);
       new IntersectionObserver(function (e) { formSeen = e[0].isIntersecting; upd(); }).observe(signup);
     }
   }

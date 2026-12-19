@@ -1172,3 +1172,20 @@ html .free__card .btn:hover { background: #ffe27a; }
 .vibe__facts { max-width: 760px; margin: 0 auto; font-size: clamp(16px, 4.2vw, 19px); line-height: 1.5; color: var(--ink-soft); }
 .vibe__facts b { color: var(--ink); }
 @media (min-width: 860px) { .vibe__roles { font-size: clamp(22px, 2.4vw, 31px); } }
+
+/* Телефон: содержимое карточек с видео не вылезает за край */
+.vibe { grid-template-columns: minmax(0, 1fr); }
+.vibe > * { min-width: 0; }
+.vibe__chips li { max-width: 100%; }
+@media (max-width: 859px) {
+  .vibe__chips li:nth-child(2) { transform: none; }
+  .vibe__roles span:not(:last-child)::after { margin-left: .3em; }
+}
+@media (min-width: 860px) {
+  .vibe { grid-template-columns: 320px minmax(0, 1fr); }
+  #lesson-video { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+@media (max-width: 859px) {
+  .vibe__roles { font-size: clamp(15px, 5.2vw, 30px); gap: 0 .3em; }
+  .vibe__intro { padding: 0 4px; }
+}
