@@ -833,7 +833,7 @@ var FILMS = [
     var cube = $('.holo__cube');
     if (!cube) return;
     var vids = [].slice.call(cube.querySelectorAll('video'));
-    if (!vids.length || reduceMotion) return;          // при «меньше движения» остаются кадры-заставки
+    if (!vids.length) return;   // куб крутится и показывает ролики всегда, даже при «уменьшении движения» на iPhone
     vids.forEach(function (v) { v.muted = true; v.src = v.getAttribute('data-cube-src'); });
     function run(on) {
       vids.forEach(function (v) {
@@ -867,9 +867,12 @@ var FILMS = [
       if (hover) {
         card.addEventListener('mouseenter', function () { film(card, true); });
         card.addEventListener('mouseleave', function () { if (!card.classList.contains('is-flipped')) film(card, false); });
-      } else {
-        card.addEventListener('click', function () { flip(card, !card.classList.contains('is-flipped')); });
       }
+      // Нажатие переворачивает карточку и на телефоне, и на компьютере.
+      card.addEventListener('click', function () {
+        var box = card.closest('.swap'); if (box) box.classList.add('is-used');
+        flip(card, !card.classList.contains('is-flipped'));
+      });
       card.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter' && e.key !== ' ') return;
         e.preventDefault();
@@ -884,7 +887,12 @@ var FILMS = [
         var peek = new IntersectionObserver(function (en) {
           if (!en[0].isIntersecting) return;
           peek.disconnect();
-          setTimeout(function () { if (!first.classList.contains('is-flipped')) flip(first, true); }, 700);
+          // Показываем, что карточка переворачивается, и возвращаем её обратно.
+          setTimeout(function () {
+            if (box.classList.contains('is-used') || first.classList.contains('is-flipped')) return;
+            flip(first, true);
+            setTimeout(function () { if (!box.classList.contains('is-used')) flip(first, false); }, 2200);
+          }, 700);
         }, { threshold: 0.8 });
         peek.observe(first);
       });

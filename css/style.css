@@ -1189,3 +1189,39 @@ html .free__card .btn:hover { background: #ffe27a; }
   .vibe__roles { font-size: clamp(15px, 5.2vw, 30px); gap: 0 .3em; }
   .vibe__intro { padding: 0 4px; }
 }
+
+/* Куб на первом экране крутится всегда, даже если на iPhone включено «Уменьшение движения» */
+@media (prefers-reduced-motion: reduce) {
+  .holo__cube { animation: holo-spin 24s linear infinite !important; }
+  .holo__ring { animation: ring-a 14s linear infinite !important; }
+  .holo__ring--b { animation: ring-b 18s linear infinite !important; }
+  .holo__stage { transform: rotateX(-16deg) !important; }
+}
+
+/* Переворот карточек: в Safari цифра и подписи лицевой стороны просвечивали зеркально на обороте.
+   Прячем лицевую сторону, пока карточка перевёрнута, и оборот, пока она лицом. */
+.swap:not(.swap--fears) .swap__face { transition: visibility 0s linear .28s; }
+.swap:not(.swap--fears) .swap__face--back { visibility: hidden; }
+.swap:not(.swap--fears) .swap__card.is-flipped .swap__face--front { visibility: hidden; }
+.swap:not(.swap--fears) .swap__card.is-flipped .swap__face--back { visibility: visible; }
+@media (hover: hover) and (pointer: fine) {
+  .swap:not(.swap--fears) .swap__card:hover .swap__face--front { visibility: hidden; }
+  .swap:not(.swap--fears) .swap__card:hover .swap__face--back { visibility: visible; }
+}
+.skill__n, .swap__face video, .swap__face img { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+
+/* Подсказка «Нажмите»: понятно, что карточку надо перевернуть */
+.swap__how { display: flex; align-items: center; gap: 8px; margin: 6px 0 14px; font-size: 15px; font-weight: 700; color: #4f46e5; }
+.swap__how span { font-size: 20px; animation: tap-finger 1.6s ease-in-out infinite; display: inline-block; }
+.swap__hint--tap { position: relative; color: #fff !important; background: linear-gradient(120deg, #4f46e5, #ec4899) !important; box-shadow: 0 8px 18px -8px rgba(79, 70, 229, .8); padding: 7px 13px 7px 10px; }
+.swap__hint--tap::before { content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 2px solid rgba(236, 72, 153, .55); animation: tap-ring 1.6s ease-out infinite; pointer-events: none; }
+.swap__finger { font-style: normal; font-size: 15px; display: inline-block; animation: tap-finger 1.6s ease-in-out infinite; }
+.swap__do::before { content: "Нажмите:"; }
+@media (hover: hover) and (pointer: fine) { .swap__do::before { content: "Наведите:"; } }
+.swap.is-used .swap__hint--tap::before, .swap.is-used .swap__finger { animation: none; opacity: 0; }
+.swap.is-used .swap__finger { display: none; }
+@keyframes tap-finger { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px) scale(1.08); } 45% { transform: translateY(1px) scale(.95); } }
+@keyframes tap-ring { 0% { opacity: .9; transform: scale(.96); } 100% { opacity: 0; transform: scale(1.18); } }
+.swap__hint--tap { text-align: left; line-height: 1.25; }
+.swap__txt { display: inline; }
+.swap__how span { flex: none; }
