@@ -1,4 +1,4 @@
-/* Курс мультфильмов. Вся логика страницы. Данные берутся из config.js. */
+/* Интенсив по мультфильмам. Вся логика страницы. Данные берутся из config.js. */
 
 /* =====================================================================
    МУЛЬТФИЛЬМЫ УЧЕНИКОВ: витрина на сайте.
@@ -77,7 +77,7 @@ var FILMS = [
 
   var PRICE = '';
   var COURSE = clean(C.courseName);
-  var COURSE_Q = COURSE ? ' «' + COURSE + '»' : ' мультфильмов';      // «курс «Название»» или «курс мультфильмов»
+  var COURSE_Q = COURSE ? ' «' + COURSE + '»' : ' по мультфильмам';      // «интенсив «Название»» или «интенсив по мультфильмам»
   var LESSONS = parseInt(C.lessonsCount, 10) || 0;
 
   /* ---------- Статистика: цели Яндекс Метрики ---------- */
@@ -145,7 +145,7 @@ var FILMS = [
   // kind: "family" — посоветоваться дома, иначе — позвать другого родителя.
   function shareText(kind) {
     var start = parseDate(C.startDate);
-    return 'Посмотри курс для детей 9-14 лет' + (COURSE ? ' «' + COURSE + '»' : '') + ': за 8 занятий ребёнок снимает свой мультфильм с помощью ИИ. Придумывает сам, нейросеть только рисует. Живые онлайн-занятия с педагогом, группа до 6 детей одного возраста.'
+    return 'Посмотри интенсив для детей 9-12 лет' + (COURSE ? ' «' + COURSE + '»' : '') + ': за 8 занятий ребёнок снимает свой мультфильм с помощью ИИ. Придумывает сам, нейросеть только рисует. Живые онлайн-занятия с педагогом, группа до 6 детей одного возраста.'
       + (start ? ' Старт ' + dayMonth(start) + '.' : '')
       + (PRICE ? ' Цена ' + PRICE + '.' : '')
       + ' Не понравится первое занятие, деньги возвращают.'
@@ -190,7 +190,7 @@ var FILMS = [
       function doCopy() {
         try {
           navigator.clipboard.writeText(full).then(function () {
-            msg.textContent = 'Текст о курсе скопирован. Вставьте его в любой чат.'; track('share_done');
+            msg.textContent = 'Текст об интенсиве скопирован. Вставьте его в любой чат.'; track('share_done');
           }, fallback);
         } catch (e) { fallback(); }
       }
@@ -227,7 +227,7 @@ var FILMS = [
     $$('[data-price-first]').forEach(function (n) { if (first) n.textContent = first; });
     $$('[data-price-wrap]').forEach(function (n) { show(n, !!first); });      // цены нет: место под неё не показываем
 
-    // Цена одного занятия: считается сама из цены курса и числа занятий.
+    // Цена одного занятия: считается сама из цены интенсива и числа занятий.
     var total = parseInt(first.replace(/\D/g, ''), 10);
     if (total > 0 && LESSONS > 0) $$('[data-per-lesson]').forEach(function (n) {
       n.textContent = 'Это ' + '$' + (total / LESSONS).toFixed(2) + ' за живое занятие в группе до 6 детей.';
@@ -442,7 +442,7 @@ var FILMS = [
   }
 
   /* ---------- Контакты и реквизиты ---------- */
-  var HELLO = 'Здравствуйте! Хочу узнать о курсе' + COURSE_Q + '.';
+  var HELLO = 'Здравствуйте! Хочу узнать об интенсиве' + COURSE_Q + '.';
 
   function telegramUrl(text) {
     var base = safeUrl(C.telegramLink);
@@ -576,7 +576,7 @@ var FILMS = [
         done.appendChild(pbox);
       }
       done.appendChild(el('p', 'done__label', 'Вдвоём с другом интереснее: позовите в группу ещё одного ребёнка.'));
-      var share = el('button', 'share share--pill', 'Переслать курс другому родителю');
+      var share = el('button', 'share share--pill', 'Переслать интенсив другому родителю');
       share.type = 'button'; share.setAttribute('data-share', 'friend'); share.setAttribute('data-goal', 'share_done_screen'); bindShare(share);
       done.appendChild(share);
 
@@ -602,7 +602,7 @@ var FILMS = [
       }
 
       var age = picked('age'), channel = picked('channel'), time = picked('time'), q = f.question.value.trim();
-      var lines = ['Заявка на бесплатный урок, курс' + COURSE_Q, 'Имя родителя: ' + name, 'Контакт: ' + contact];
+      var lines = ['Заявка на бесплатный урок, интенсив' + COURSE_Q, 'Имя родителя: ' + name, 'Контакт: ' + contact];
       if (channel) lines.push('Удобнее ответить: ' + channel);
       if (age) lines.push('Возраст ребёнка: ' + age);
       if (time) lines.push('Удобное время: ' + time);
@@ -614,7 +614,7 @@ var FILMS = [
       var endpoint = clean(C.leadEndpoint);
 
       if (/^https:\/\//i.test(endpoint)) {
-        var payload = { subject: 'Заявка на бесплатный урок: курс' + COURSE_Q, name: name, contact: contact, channel: channel, age: age, time: time, question: q, message: text };
+        var payload = { subject: 'Заявка на бесплатный урок: интенсив' + COURSE_Q, name: name, contact: contact, channel: channel, age: age, time: time, question: q, message: text };
         if (clean(C.leadAccessKey)) payload.access_key = clean(C.leadAccessKey);
         btn.disabled = true;
         say('Отправляем…', false);
@@ -845,7 +845,7 @@ var FILMS = [
     else run(true);
   }
 
-  /* ---------- Подарки: карточка переворачивается и показывает, что даёт курс ---------- */
+  /* ---------- Подарки: карточка переворачивается и показывает, что даёт интенсив ---------- */
   function initSwap() {
     var cards = $$('.swap__card');
     if (!cards.length) return;
